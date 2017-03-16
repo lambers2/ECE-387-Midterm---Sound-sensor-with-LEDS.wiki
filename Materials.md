@@ -19,5 +19,5 @@ There wasn't too much that I had to buy for this project with the fact that I ow
     These are only required if using transistors, in case that was glanced over. I found that 200 ohm resistors worked best when using transistors, allowing enough current to pass to still change the colors of the entirety of the 5 meter LED strip. I borrowed the resistors I used from a friend, but they are cheap to get. 
 
 * Sound sensor
-    The sound sensor that I used was the KY-15 sound senor by Kuman. I got in a sensor 16 in 1 sensor kit that cost $29.99 on amazon, but the individual sensor can be found on Ku!
-[](http://kumantech.com/u_file/1609/products/02/7f9f1bf79e.jpg.240x240.jpg)mans website for around $2. 
+    The sound sensor that I used was the KY-15 sound senor by Kuman. I got in a sensor 16 in 1 sensor kit that cost $29.99 on amazon, but the individual sensor can be found on Kumans website for around $2. 
+![](http://kumantech.com/u_file/1609/products/02/7f9f1bf79e.jpg.240x240.jpg)
