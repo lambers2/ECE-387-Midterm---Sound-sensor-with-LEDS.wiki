@@ -64,5 +64,32 @@ Using the created circuit, i wanted to test the ability to change colors of the 
 
 The next step was to test the sound sensor and discover how that works. This was my first time trying a sensor like this one, but it wasn't hard to learn since there are only 4 ports on it. Connect the 5v from the board to VCC and ground to ground. The AO is the analog output, which I connected to pin A0 on the arduino and I connected DO, the digital output, to pin 13 for outputs. I then tested the sensor by making random sounds and outputting the analog value to the serial monitor. I discovered that the sensitivity of the sensor was adjusted using the on board potentiometer and adjusting this changed that value that was printed to the monitor. The higher the value, the more sensitive the sensor was. I found a reasonable value that occured when I clapped and used this value as a threshold to turn on an LED. 
 
-![](https://circuits.io/circuits/4335249-the-unnamed-circuit/edit#breadboard)
-What the circuit would look like without the sound sensor, since it wasn't available to be inserted, but I left where I would have the sensor with wires not connected.
+INSERT PICTURE HERE
+
+What the circuit would look like without the sound sensor, since it wasn't available to be inserted, but I left where I would have the sensor with wires not connected. combining these two would give me a good basis of where to start.
+
+Code used for basic sound sensor LED:
+ 
+    int analog_sensor  = A0; // select the input pin for the potentiometer
+    int digit_sensor = 12; // select the input pin for the potentiometer
+    int ledPin = 3; // select the pin for the LED
+    int analogValue ; // value from the analog input pin
+    int digitValue ;  //  value from the digit input pin
+    void setup () {
+    pinMode (ledPin, OUTPUT);
+    pinMode (digit_sensor, INPUT);
+    Serial.begin (9600);
+    }
+    void loop () {
+    analogValue = analogRead (analog_sensor);
+    digitValue=digitalRead(digit_sensor);
+    Serial.println (analogValue, DEC);
+    if (digitValue==HIGH){
+      digitalWrite (ledPin, HIGH);
+  
+    }
+     else{
+      digitalWrite (ledPin, LOW);
+  
+     }
+    }   
