@@ -21,7 +21,7 @@ Using the created circuit, i wanted to test the ability to change colors of the 
       pinMode(REDPIN, OUTPUT);
       pinMode(GREENPIN, OUTPUT);
       pinMode(BLUEPIN, OUTPUT);
-   }
+    }
  
  
     void loop() {
