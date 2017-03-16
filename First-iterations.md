@@ -64,9 +64,9 @@ Using the created circuit, i wanted to test the ability to change colors of the 
 
 The next step was to test the sound sensor and discover how that works. This was my first time trying a sensor like this one, but it wasn't hard to learn since there are only 4 ports on it. Connect the 5v from the board to VCC and ground to ground. The AO is the analog output, which I connected to pin A0 on the arduino and I connected DO, the digital output, to pin 13 for outputs. I then tested the sensor by making random sounds and outputting the analog value to the serial monitor. I discovered that the sensitivity of the sensor was adjusted using the on board potentiometer and adjusting this changed that value that was printed to the monitor. The higher the value, the more sensitive the sensor was. I found a reasonable value that occured when I clapped and used this value as a threshold to turn on an LED. 
 
-INSERT PICTURE HERE
+![](https://lh3.googleusercontent.com/VZJINbOsCPrjLBJNJxdoqHB0HT7QOIoTgmCLt3UxCJtaatprWY3GSThGcHEon0fAvf9ZLxw_CewWRg-d5Pu57VtdKzPpRvGjL1q_AGyD7QRyueWwR5WRmDZ1CQ2dKNq2f5rbL0xH1CTszW2jdE0iAMUF2tzCLNyPqKSC_A7mYtB6rkeJCyE6G5uiJecRcpiaPDsjXdc7dS726kaGnfx4iw76cWoDDvVHamdbyq2zwqTkQnCeM8vFMGk9TrXTDoqLvDN5siVhCJ8lNVLASvLklpvCbHZQLSBmh-So8P_PBPrZ3ymLD1yl0OzfjW6TIGMVb12L8Hz261YyctD758PrX0JKEPnL1-KLKUXeqETn3DLUlPc73u84zQlHPsvu-00NV0CxMRHmlBWGvmNTV2xtNld8d0sF9JrO9j56_CzD60iSoFr3vQj5pMpAtdFTqK1ZeYoNGtUuDfqarc42vwYMQGSO00-6C7e2BCR2_rSCLRSICDdfsNKN-ik0ux7XZ7rhDYLWvNcAoNQPz35bAMwM6A1ntnY3w9uuX31hbak9jwyuIQYsF9xpeqTyXpL6v4wZqC0NUgqk9ebjCn5VSlKz4qiOSF-4d0EMBbZ61BWBmy2meRf6q8Cr=w354-h232-no)
 
-What the circuit would look like without the sound sensor, since it wasn't available to be inserted, but I left where I would have the sensor with wires not connected. combining these two would give me a good basis of where to start.
+This is the test circuit I used to get to used to the sound sensor and it's values that it outputs. The code below activates based on the digital output option, but it can be adjusted by using analogRead() and analogWrite() where the digitalRead() and digitalWrite() commands are which will allow it to take analog inputs and return analog outputs for different LED colors based on different values.
 
 Code used for basic sound sensor LED:
  
