@@ -1,0 +1,60 @@
+The first thing I wanted to do was get the LEDs to turn on. This was my first attempt at trying to power an LED strip through the arduino board, so I found a tutorial on how to wire it up and test code for it. The tutorial I found was done by Adafruit which gave a wiring diagram that was easy to follow and replicate as shown below. 
+
+![](https://cdn-learn.adafruit.com/assets/assets/000/002/693/original/led_strips_ledstripbjt.gif?1448059603)
+NOTE: this image shows the diagram with transistors as this is what I started with, the diagram with MOSFETs will be shown later. 
+
+The only thing needed to finish the circuit after building it as shown is an external power source. The LED strip requires a 12 volt source to send enough power to each LED and the strip has this labeled on it, right above the RGB letters. After some research, I found that a 9 volt battery supplies more than enough power to the strip and lights it up quite nicely. 
+
+Using the created circuit, i wanted to test the ability to change colors of the LED strip through the arduino, luckily the tutorial on Adafruit came with code to accomplish this. 
+
+    // color swirl! connect an RGB LED to the PWM pins as indicated
+    // in the #defines
+    // public domain, enjoy!
+ 
+    #define REDPIN 5
+    #define GREENPIN 6
+    #define BLUEPIN 3
+ 
+    #define FADESPEED 5     // make this higher to slow down
+ 
+    void setup() {
+      pinMode(REDPIN, OUTPUT);
+      pinMode(GREENPIN, OUTPUT);
+      pinMode(BLUEPIN, OUTPUT);
+   }
+ 
+ 
+    void loop() {
+      int r, g, b;
+ 
+      // fade from blue to violet
+      for (r = 0; r < 256; r++) { 
+        analogWrite(REDPIN, r);
+        delay(FADESPEED);
+      } 
+      // fade from violet to red
+      for (b = 255; b > 0; b--) { 
+        analogWrite(BLUEPIN, b);
+        delay(FADESPEED);
+      } 
+      // fade from red to yellow
+       for (g = 0; g < 256; g++) { 
+        analogWrite(GREENPIN, g);
+        delay(FADESPEED);
+      } 
+      // fade from yellow to green
+      for (r = 255; r > 0; r--) { 
+        analogWrite(REDPIN, r);
+        delay(FADESPEED);
+      } 
+      // fade from green to teal
+      for (b = 0; b < 256; b++) { 
+        analogWrite(BLUEPIN, b);
+        delay(FADESPEED);
+      } 
+      // fade from teal to blue
+      for (g = 255; g > 0; g--) { 
+        analogWrite(GREENPIN, g);
+        delay(FADESPEED);
+      } 
+    }
