@@ -154,6 +154,8 @@ This section of code starts off by setting pin 12 to 0, which clears the memory 
 
 In this segment, it is checked if the new data is clipping and if it is, turns the clipping LED indicator at pin 13 on and sets a value to 1 for checking later. The timer is then increased and checks to see the timer value for detecting the amplitude of the signals. The next method is then used to reset all values to start measurements over again. After that, clipping is checked if there is clipping, it turns the LED at pin 13 off and sets the check value to 0.
 
+This segment of code is where LED values are set based on a certain frequency.
+
     void loop(){
 
       analogWrite(rpin,0);
@@ -197,3 +199,5 @@ In this segment, it is checked if the new data is clipping and if it is, turns t
 
      }
     }
+
+The loop function for Arduino constantly loops and executes the code inside of it. To start, the pins for different color settings for the LED strip are set to a 0 value so no lights are turned on. It's then checked if the value was clipping and if not, it checks the Max amplitude to the threshold and if it's greater than that, it will calculate the frequency. The frequency is calculated by taking the period value calculated earlier and taking the constant timer rate of 38,462 divided by the period and prints the results to the serial monitor. Then is a series of if/else statements to say if the calculated frequency value is within a certain range, change the LED strip to  be a specific color via the analogWrite() function. After the value has been written, the code waits 80 milliseconds which is key, if it was any less the strip colors would not be bright due to colors changing so often, it would be impossible to differentiate between colors. If the frequency value is not within any certain range, the color values are set back to 0 and the LED doesn't flash a color, this allows a difference between beats to be differentiated with no color. 
