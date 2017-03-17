@@ -69,7 +69,7 @@ The setup function is called at the first upload of the program to the board, it
 For this method, it is started by initializing the serial monitor at a 9600 baud rate, which is what the sensor runs at for outputting values. The next step taken is labeling the on board LED at pin 13 as an output which will be used later. Pin 12 is used as an output pin for outputting specific values if an event occurs. After this interrupts are disabled and this is to be able to enable and set initial values for the ADC. After the interrupts are turned off, registers A and B for the ADC are set to 0 to clear them. Next an a standard voltage is inputted into the mux for the ADC and is then shifted as far as left as possible so the highest 8 bits from the register can be read. Then ADC is then enabled along with auto trigger and then starting the ADC measurements. Every time a measurement is complete, an interrupt occurs and it is later seen that this is when period is determined. 
 
 Next starts an interrupt for when a new ADC value is read from the sensor and ready to be analyzed. 
-    ISR(ADC_vect) {//when new ADC value ready
+      ISR(ADC_vect) {//when new ADC value ready
 
       PORTB &= B11101111;//set pin 12 low
       prevData = newData;//store previous value
