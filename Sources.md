@@ -2,7 +2,11 @@
 *    http://www.instructables.com/id/Arduino-Frequency-Detection/?ALLSTEPS_
 *    https://learn.adafruit.com/rgb-led-strips/usage
 *    http://osoyoo.com/wp-content/uploads/samplecode/soundsensor.txt
-## Pictures
+
+## Code help(Help in understand the code syntax)
+* http://easyembedded.com/index.php/dev1mega88-board/basic-lessons/61-lesson-7-read-the-analog-to-digital-converter-ad
+
+### Pictures
 * Kuman Universal kit CD
 * https://learn.adafruit.com/rgb-led-strips/usage
 
