@@ -118,3 +118,82 @@ Next starts an interrupt for when a new ADC value is read from the sensor and re
         }
       }
  
+This section of code starts off by setting pin 12 to 0, which clears the memory for the ADC and starts with fresh values for the new measurements. We then take the new data taken in and the previous data that was stored and compare them to see if they have an increasing slope value and cross at the midpoints, meaning it can detect the frequency of the signal. if that is true, it records the slope value and if that new slope value measured is within the tolerance and equal to each other,it records that slope value in the first register for the ADC and the time is then reset. The argument checked is to see if the slope and the time are equal, if they are equal, then that means there is a constant frequency to the signal, if it is the, the amount of times it occurred and reset the timer is calculated and that value is the period. This sets the 12 pin high and gives new zero values for the registers and resets error variables. if these midpoints did not match, all values are reset and the measurements are started over again. If the new slope is significantly larger than the old slope, then the timer is reset and the index for the registers is reset as a new value must be calculated. if the slope isn't steep enough, then the noMatch counter is incremented to say there was no match and if there has been 9 no match values, all values are reset to try again. The next segment checks for clipping and resets all the necessary values.
+
+    if (newData == 0 || newData == 1023){//if clipping
+        PORTB |= B00100000;//set pin 13 high- turn on clipping indicator led
+        clipping = 1;//currently clipping
+      }
+ 
+      time++;//increment timer at rate of 38.5kHz
+  
+      ampTimer++;//increment amplitude timer
+      if (abs(127-ADCH)>maxAmp){
+        maxAmp = abs(127-ADCH);
+      }
+      if (ampTimer==1000){
+        ampTimer = 0;
+        checkMaxAmp = maxAmp;
+        maxAmp = 0;
+     }
+    }
+
+    void reset(){//clea out some variables
+      index = 0;//reset index
+      noMatch = 0;//reset match couner
+      maxSlope = 0;//reset slope
+    }
+
+
+    void checkClipping(){//manage clipping indicator LED
+      if (clipping){//if currently clipping
+        PORTB &= B11011111;//turn off clipping indicator led
+        clipping = 0;
+      }
+    }
+
+In this segment, it is checked if the new data is clipping and if it is, turns the clipping LED indicator at pin 13 on and sets a value to 1 for checking later. The timer is then increased and checks to see the timer value for detecting the amplitude of the signals. The next method is then used to reset all values to start measurements over again. After that, clipping is checked if there is clipping, it turns the LED at pin 13 off and sets the check value to 0.
+
+    void loop(){
+
+      analogWrite(rpin,0);
+      analogWrite(bpin,0);
+      analogWrite(gpin,0);
+      int r,g,b;
+       checkClipping();
+     if (checkMaxAmp>ampThreshold){
+        frequency = 38462/float(period);//calculate frequency timer rate/period
+  
+        //print results
+        Serial.print(frequency);
+        Serial.println(" hz");
+  
+      if ((frequency < 500 && frequency > 0)){
+        r = 255;
+        analogWrite(rpin, r);
+        delay(80);
+      }else if((frequency < 1500 && frequency > 800)){
+        b = 255;
+        analogWrite(bpin,b);
+        delay(80);
+      } else if ((frequency < 2500 && frequency > 1800)){
+        g = 255;
+        analogWrite(gpin,g);
+        delay(80);
+      } else if (frequency > 2800 && frequency < 3500){
+       g = 100;
+       analogWrite(gpin,g);
+       delay(80);
+      } else if (frequency > 3800 && frequency <  4500){
+        r = 100;
+       analogWrite(rpin,r);
+       delay(80);
+      } else {
+        r = 0;
+        g = 0;
+        b = 0;
+    
+      }
+
+     }
+    }
